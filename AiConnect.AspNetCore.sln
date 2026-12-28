@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutoParts.Web", "src\AutoParts.Web\AutoParts.Web.csproj", "{BC53FC72-1B60-4892-90A5-20DE62C304BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutoParts.Web.Tests", "tests\AutoParts.Web.Tests\AutoParts.Web.Tests.csproj", "{1019F3F0-E835-4479-A7E7-FA23D8B09013}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BC53FC72-1B60-4892-90A5-20DE62C304BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC53FC72-1B60-4892-90A5-20DE62C304BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC53FC72-1B60-4892-90A5-20DE62C304BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC53FC72-1B60-4892-90A5-20DE62C304BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1019F3F0-E835-4479-A7E7-FA23D8B09013}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1019F3F0-E835-4479-A7E7-FA23D8B09013}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1019F3F0-E835-4479-A7E7-FA23D8B09013}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1019F3F0-E835-4479-A7E7-FA23D8B09013}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1867B7AA-6F1C-4449-B350-F89BD69E62C6}
+	EndGlobalSection
+EndGlobal

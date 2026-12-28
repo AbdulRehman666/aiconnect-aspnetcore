@@ -1,0 +1,14 @@
+{
+  "name": "aiconnect-aspnetcore-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks the ASP.NET Core MCP server with the official MCP TypeScript client.",
+  "scripts": {
+    "check": "node check.mjs && node aiconnect-sdk.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tensorpass/aiconnect": "^0.1.29"
+  }
+}

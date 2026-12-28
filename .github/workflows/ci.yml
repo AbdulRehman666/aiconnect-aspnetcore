@@ -1,0 +1,44 @@
+# Builds and tests the ASP.NET Core server, then starts it and checks it with the official MCP TypeScript client and
+# with AI Connect's own McpToolSource, the code an <aiconnect-chat> runs on a page.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build
+        run: dotnet build tests/AutoParts.Web.Tests --configuration Release
+
+      - name: Unit and integration tests
+        run: dotnet test tests/AutoParts.Web.Tests --configuration Release --no-build --logger "console;verbosity=normal"
+
+      - name: Start the server
+        run: |
+          dotnet run --project src/AutoParts.Web --configuration Release --no-build --urls http://localhost:5080 &
+          for attempt in $(seq 1 30); do
+            curl -fs http://localhost:5080/mcp/server-card > /dev/null && exit 0
+            sleep 1
+          done
+          echo "The server did not start" && exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: MCP conformance with the official client and AI Connect's SDK
+        working-directory: conformance
+        run: |
+          npm ci
+          node check.mjs http://localhost:5080/api/mcp
+          node aiconnect-sdk.mjs http://localhost:5080/api/mcp
